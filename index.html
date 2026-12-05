@@ -17,10 +17,10 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Embers Foundry</title>
-<meta name="description" content="Embers Foundry — Forging ancient fire into lasting wisdom.">
-<meta property="og:title" content="Embers Foundry">
-<meta property="og:description" content="Forging ancient fire into lasting wisdom.">
+<title>PaperFlow Apps — Official Android APK Downloads</title>
+<meta name="description" content="Download official Android APKs by PaperFlow — Paper Flow, Odd-Even Cricket, and Obsidian Sudoku.">
+<meta property="og:title" content="PaperFlow Apps — Official Android APK Downloads">
+<meta property="og:description" content="Download official Android APKs built by PaperFlow.">
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2" crossorigin>
 <style>
@@ -141,14 +141,14 @@ a {
 
 .word {
   position: absolute;
-  left: calc(-44 * var(--s));
-  top: calc(452 * var(--s));
+  left: calc(-24 * var(--s));
+  top: calc(522 * var(--s));
   font-family: "Archivo Wide", sans-serif;
   font-stretch: 125%;
   font-weight: 600;
-  font-size: calc(340.6 * var(--s));
+  font-size: calc(238 * var(--s));
   line-height: 1;
-  letter-spacing: -.035em;
+  letter-spacing: -.04em;
   color: var(--light);
   white-space: nowrap;
   user-select: none;
@@ -156,7 +156,7 @@ a {
 
 .word > span {
   display: inline-block;
-  transform: scaleX(1.05);
+  transform: scaleX(1.02);
   transform-origin: top left;
 }
 
@@ -213,12 +213,12 @@ header.nav {
 
 .links {
   position: absolute;
-  left: calc(436 * var(--u));
+  left: calc(412 * var(--u));
   top: 50%;
   transform: translateY(-50%);
   list-style: none;
   display: flex;
-  gap: calc(80 * var(--u));
+  gap: calc(64 * var(--u));
 }
 
 .links li {
@@ -331,6 +331,46 @@ section.h1 {
   display: block;
 }
 
+.scroll-cue {
+  position: absolute;
+  left: calc(1210 * var(--u));
+  top: calc(206 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: 0 0 calc(7 * var(--u));
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(197, 121, 75, .62);
+  color: var(--light);
+  font-family: "Onest", system-ui, sans-serif;
+  font-size: max(11px, calc(12 * var(--u)));
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color .2s var(--ease-out), border-color .2s var(--ease-out);
+}
+
+.scroll-cue svg {
+  width: max(13px, calc(14 * var(--u)));
+  height: max(13px, calc(14 * var(--u)));
+  color: var(--soft);
+  flex-shrink: 0;
+  transition: transform .2s var(--ease-out);
+}
+
+.scroll-cue:hover {
+  color: var(--soft);
+  border-bottom-color: var(--soft);
+}
+
+.scroll-cue:hover svg {
+  transform: translateY(3px);
+}
+
 .vcard {
   position: absolute;
   left: calc(92 * var(--u));
@@ -392,7 +432,16 @@ section.h1 {
 .cap.c1 { left: calc(37 * var(--u)); }
 .cap.c2 { left: calc(411 * var(--u)); }
 .cap.c3 { left: calc(786 * var(--u)); }
-.cap.c4 { left: calc(1173 * var(--u)); }
+.cap.c4 {
+  left: calc(1173 * var(--u));
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cap.c4:hover .mi b,
+.cap.c4:hover .mi span {
+  color: var(--soft);
+}
 
 .cap .mi {
   display: flex;
@@ -407,6 +456,7 @@ section.h1 {
   font-size: calc(33.3 * var(--u));
   line-height: 1;
   color: var(--light);
+  transition: color .2s var(--ease-out);
 }
 
 .cap .mi span {
@@ -416,6 +466,7 @@ section.h1 {
   line-height: 1.3;
   color: rgba(237, 227, 218, .82);
   white-space: nowrap;
+  transition: color .2s var(--ease-out);
 }
 
 /* ---- Section 2 (State 2) ---- */
@@ -569,7 +620,9 @@ section.s2 {
   pointer-events: none;
 }
 
-.stage.is-s2 .h1 .vcard {
+.stage.is-s2 .h1 .vcard,
+.stage.is-s2 .h1 .scroll-cue,
+.stage.is-s2 .h1 .cap.c4 {
   pointer-events: none;
 }
 
@@ -922,6 +975,13 @@ section.s2 {
     line-height: 1.38;
   }
 
+  .scroll-cue {
+    left: 18px;
+    top: calc(118px + 3 * 1.2 * var(--ht) + 92px);
+    font-size: 11px;
+    padding-bottom: 6px;
+  }
+
   .vcard {
     left: auto;
     right: 18px;
@@ -1061,6 +1121,12 @@ section.s2 {
     font-size: 14px;
   }
 
+  .scroll-cue {
+    left: 24px;
+    top: calc(130px + 3 * 1.2 * var(--ht) + 98px);
+    font-size: 12px;
+  }
+
   .vcard {
     right: 24px;
     top: calc(130px + 3 * 1.2 * var(--ht) + 16px);
@@ -1167,6 +1233,13 @@ section.s2 {
     width: 32vw;
     font-size: 11px;
     line-height: 1.32;
+  }
+
+  .scroll-cue {
+    left: auto;
+    right: 18px;
+    top: 124px;
+    font-size: 11px;
   }
 
   .vcard,
@@ -1283,7 +1356,7 @@ section.s2 {
   <!-- 5. Foreground box: big word behind left & right rock mounds -->
   <div class="fg" id="fg" aria-hidden="true">
     <div class="word" id="word">
-      <span><i>E</i><i>m</i><i>b</i><i>e</i><i>r</i><i>s</i></span>
+      <span><i>P</i><i>a</i><i>p</i><i>e</i><i>r</i><i>F</i><i>l</i><i>o</i><i>w</i></span>
     </div>
     <img
       class="mounds mound-l"
@@ -1305,7 +1378,7 @@ section.s2 {
 
   <!-- 6. Nav -->
   <header class="nav">
-    <a class="logo" id="logo" href="#forges" aria-label="Embers Foundry home">
+    <a class="logo" id="logo" href="#home" aria-label="PaperFlow Apps home">
       <svg viewBox="0 0 56 56" aria-hidden="true">
         <circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="1.6"/>
         <circle cx="28" cy="28" r="21" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1.5 3"/>
@@ -1315,11 +1388,11 @@ section.s2 {
       </svg>
     </a>
     <ul class="links" id="navLinks">
-      <li><a href="#forges" data-go="0">Forges</a></li>
-      <li><a href="#halls" data-go="1">Halls</a></li>
-      <li><a href="#relics" data-go="1">Relics</a></li>
-      <li><a href="#braziers" data-go="1">Braziers</a></li>
-      <li><a href="#ashes" data-go="1">Ashes</a></li>
+      <li><a href="#home" data-go="0">Home</a></li>
+      <li><a href="#apps" data-go="1">All Apps</a></li>
+      <li><a href="#app-paperflow" data-app="0">Paper Flow</a></li>
+      <li><a href="#app-oddevencricket" data-app="1">Cricket</a></li>
+      <li><a href="#app-obsidiansudoku" data-app="2">Sudoku</a></li>
     </ul>
     <button type="button" class="menu" id="menuBtn" aria-label="Menu">
       <span></span>
@@ -1346,27 +1419,33 @@ section.s2 {
   </div>
 
   <!-- 8. Hero section -->
-  <section class="h1" aria-label="Embers Foundry Hero">
-    <h1 class="h1-title" id="h1Title"><span>Forging ancient fire into lasting wisdom.</span></h1>
-    <p class="h1-body" id="h1Body"><span>A timeless craft, where heat and patience shape something greater than metal.</span></p>
-    <a class="vcard" id="vcard" href="#film" aria-label="Play film">
+  <section class="h1" aria-label="PaperFlow Apps Hero">
+    <h1 class="h1-title" id="h1Title"><span>Official Android apps built by PaperFlow.</span></h1>
+    <p class="h1-body" id="h1Body"><span>Direct APK downloads for every PaperFlow app. Scroll down to browse and install.</span></p>
+    <button type="button" class="scroll-cue" id="scrollCue" aria-label="Scroll down to view PaperFlow apps available below">
+      <span>Apps Available Below</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 2.5v10.5M3.5 9L8 13.5L12.5 9"/>
+      </svg>
+    </button>
+    <a class="vcard" id="vcard" href="#film" aria-label="Play preview reel">
       <svg id="play" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M7 4L19 12L7 20Z" fill="none" stroke="#EDE3DA" stroke-width="1.4" stroke-linejoin="round"/>
       </svg>
     </a>
     <div class="caps">
-      <div class="cap c1"><div class="mi"><b>01</b><span>Ancient techniques,<br>modern purpose.</span></div></div>
-      <div class="cap c2"><div class="mi"><b>02</b><span>Crafted by fire,<br>refined by time.</span></div></div>
-      <div class="cap c3"><div class="mi"><b>03</b><span>More than metal,<br>enduring legacy.</span></div></div>
-      <div class="cap c4"><div class="mi"><b>04</b><span>The forge lives<br>in what we build.</span></div></div>
+      <div class="cap c1"><div class="mi"><b>01</b><span>Official Android APKs,<br>direct from PaperFlow.</span></div></div>
+      <div class="cap c2"><div class="mi"><b>02</b><span>Paper Flow, Cricket,<br>&amp; Obsidian Sudoku.</span></div></div>
+      <div class="cap c3"><div class="mi"><b>03</b><span>Tap any app below<br>for instant APK download.</span></div></div>
+      <div class="cap c4" id="capAppsBelow" role="button" tabindex="0" aria-label="Go to PaperFlow apps below"><div class="mi"><b>04</b><span>Scroll down below<br>for all apps &darr;</span></div></div>
     </div>
   </section>
 
   <!-- 9. Section 2 -->
-  <section class="s2" aria-label="Deep Halls of the Forge">
-    <h2 class="s2-title s2-item" id="s2Title">Unveiling<br>deep halls<br>of the forge.</h2>
-    <p class="s2-body s2-item" id="s2Body">Step into the heart of the foundry, where stone and fire work together. Here, ancient craftsmanship meets enduring purpose, and every corner holds a story of resilience, skill and the timeless pursuit of something lasting.</p>
-    <svg class="s2-arrow s2-item" id="s2Arrow" viewBox="0 0 26 26" role="button" tabindex="0" aria-label="Return to courtyard">
+  <section class="s2" aria-label="Download PaperFlow Apps">
+    <h2 class="s2-title s2-item" id="s2Title">Download<br>apps built<br>by PaperFlow.</h2>
+    <p class="s2-body s2-item" id="s2Body">Select any PaperFlow app to inspect its features, release build details, and download the official Android APK directly to your device.</p>
+    <svg class="s2-arrow s2-item" id="s2Arrow" viewBox="0 0 26 26" role="button" tabindex="0" aria-label="Return to top">
       <line x1="3" y1="23" x2="23" y2="3" stroke="currentColor" stroke-width="1.5"/>
       <polyline points="8,3 23,3 23,18" fill="none" stroke="currentColor" stroke-width="1.5"/>
     </svg>
@@ -1412,11 +1491,11 @@ section.s2 {
   <button type="button" class="overlay-close" id="menuClose" aria-label="Close menu">&times;</button>
   <div class="drawer-inner">
     <ul class="drawer-list">
-      <li><button type="button" data-drawer-go="0">01 — Forges</button></li>
-      <li><button type="button" data-drawer-go="1">02 — Apps &amp; Halls</button></li>
-      <li><button type="button" id="drawerFilm">03 — Foundry Film</button></li>
+      <li><button type="button" data-drawer-go="0">01 — Home</button></li>
+      <li><button type="button" data-drawer-go="1">02 — Download Apps</button></li>
+      <li><button type="button" id="drawerFilm">03 — Preview Reel</button></li>
     </ul>
-    <p class="drawer-meta">Embers Foundry — Scroll, swipe, or press Arrow Down / Arrow Up to switch views and inspect Android APK apps.</p>
+    <p class="drawer-meta">PaperFlow Apps — Scroll down, swipe up, or press Arrow Down to browse and download official Android APKs.</p>
   </div>
 </div>
 
@@ -1465,6 +1544,8 @@ section.s2 {
   const glyphs = document.getElementById("glyphs");
   const h1TitleSpan = document.querySelector("#h1Title > span");
   const h1BodySpan = document.querySelector("#h1Body > span");
+  const scrollCue = document.getElementById("scrollCue");
+  const capAppsBelow = document.getElementById("capAppsBelow");
   const vcard = document.getElementById("vcard");
   const playIcon = document.getElementById("play");
   const capRows = Array.from(document.querySelectorAll(".cap .mi"));
@@ -2083,7 +2164,7 @@ section.s2 {
   /* =========================================================
      7. Load Sequence & Hero Replay
      ========================================================= */
-  const LETTER_OFFSETS = [0, 100, 270, 240, 200, 370];
+  const LETTER_OFFSETS = [0, 70, 190, 150, 120, 260, 220, 310, 370];
   const CAP_DELAYS = [730, 870, 970, 1000];
 
   function playHeroIn(baseOffset, isInitial) {
@@ -2151,6 +2232,15 @@ section.s2 {
       h1BodySpan.animate(
         [{ transform: "translateY(100%)" }, { transform: "none" }],
         { delay: baseOffset + 450, duration: 900, easing: COUT, fill: "both" }
+      )
+    );
+    track(
+      scrollCue.animate(
+        [
+          { opacity: 0, transform: "translateY(10px)" },
+          { opacity: 1, transform: "none" }
+        ],
+        { delay: baseOffset + 620, duration: 500, easing: COUT, fill: "both" }
       )
     );
 
@@ -2253,6 +2343,12 @@ section.s2 {
           { delay: 50, duration: 250, easing: CIN, fill: "both" }
         )
       );
+      track(
+        scrollCue.animate(
+          [{ opacity: 0, transform: "translateY(10px)" }],
+          { delay: 50, duration: 220, easing: CIN, fill: "both" }
+        )
+      );
       capRows.forEach((row, i) => {
         track(
           row.animate(
@@ -2271,7 +2367,7 @@ section.s2 {
         track(
           el.animate(
             [{ transform: `translateY(${dropD}px)` }],
-            { delay: i * 65, duration: 450, easing: CIN, fill: "both" }
+            { delay: i * 40, duration: 450, easing: CIN, fill: "both" }
           )
         );
       });
@@ -2539,10 +2635,28 @@ section.s2 {
   navLinks.forEach((a) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
+      if (a.dataset.app !== undefined) {
+        openAppDetail(Number(a.dataset.app));
+        return;
+      }
       const target = Number(a.dataset.go || 0);
       transitionTo(target);
     });
   });
+
+  scrollCue.addEventListener("click", () => {
+    transitionTo(1);
+  });
+
+  if (capAppsBelow) {
+    capAppsBelow.addEventListener("click", () => transitionTo(1));
+    capAppsBelow.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        transitionTo(1);
+      }
+    });
+  }
 
   vcard.addEventListener("click", (e) => {
     e.preventDefault();

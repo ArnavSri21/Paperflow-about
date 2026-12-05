@@ -486,15 +486,38 @@ section.s2 {
 .card-img {
   position: absolute;
   inset: 0;
-  background-image: var(--sheet);
-  background-size: 200% 200%;
+  display: grid;
+  place-items: center;
+  background: #141210;
   transition: transform .9s var(--ease-out);
   will-change: transform;
 }
 
-.card-1 .card-img { background-position: 0% 0%; }
-.card-2 .card-img { background-position: 100% 0%; }
-.card-3 .card-img { background-position: 0% 100%; }
+.card-img img,
+.card-img svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-1 .card-img {
+  background: #1a1209;
+  padding: calc(18 * var(--u));
+}
+
+.card-1 .card-img img {
+  object-fit: contain;
+  border-radius: calc(22 * var(--u));
+}
+
+.card-2 .card-img {
+  background: #141210;
+}
+
+.card-3 .card-img {
+  background: #0b0b0e;
+}
 
 .card:hover .card-img {
   transform: scale(1.05);
@@ -504,20 +527,22 @@ section.s2 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 17, 16, 0) 55%, rgba(18, 17, 16, .55) 100%);
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0) 48%, rgba(18, 17, 16, .82) 100%);
   pointer-events: none;
 }
 
 .card-lbl {
   position: absolute;
   left: calc(16 * var(--u));
+  right: calc(16 * var(--u));
   bottom: calc(14 * var(--u));
   z-index: 1;
-  font-size: max(11px, calc(16.5 * var(--u)));
+  font-size: max(11px, calc(15 * var(--u)));
   font-weight: 500;
   letter-spacing: .02em;
   text-transform: uppercase;
   color: var(--light);
+  line-height: 1.2;
 }
 
 /* ---- Pre-load State ---- */
@@ -553,8 +578,7 @@ section.s2 {
 }
 
 .stage.is-s2 .card,
-.stage.is-s2 .s2-arrow,
-.stage.is-s2 .s2-dl {
+.stage.is-s2 .s2-arrow {
   pointer-events: auto;
 }
 
@@ -668,33 +692,60 @@ section.s2 {
 }
 
 .detail-card {
-  width: min(760px, 100%);
+  width: min(820px, 100%);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
   background: var(--dark);
   border: 1px solid rgba(237, 227, 218, .16);
   overflow: hidden;
 }
 
 .detail-art {
-  min-height: 280px;
-  background-image: var(--sheet);
-  background-size: 200% 200%;
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  background: #141210;
+  overflow: hidden;
+}
+
+.detail-art img,
+.detail-art svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-art.contain {
+  padding: 28px;
+  background: #1a1209;
+}
+
+.detail-art.contain img {
+  object-fit: contain;
+  border-radius: 28px;
 }
 
 .detail-copy {
-  padding: 32px;
+  padding: 34px 32px;
   display: grid;
   align-content: center;
-  gap: 16px;
+  gap: 14px;
+}
+
+.detail-meta {
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--soft);
 }
 
 .detail-copy h3 {
   font-family: "Archivo Wide", sans-serif;
   font-stretch: 95%;
   font-weight: 400;
-  font-size: 24px;
-  line-height: 1.2;
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.15;
   text-transform: uppercase;
   color: var(--light);
 }
@@ -705,120 +756,46 @@ section.s2 {
   color: rgba(237, 227, 218, .82);
 }
 
-.s2-dl {
-  position: absolute;
-  left: calc(118 * var(--u));
-  top: calc(468 * var(--u));
-  display: inline-flex;
-  align-items: center;
-  gap: calc(10 * var(--u));
-  padding: calc(9 * var(--u)) calc(18 * var(--u));
-  border: 1px solid rgba(237, 227, 218, .28);
-  background: rgba(31, 24, 21, .72);
-  color: var(--light);
-  font-family: "Onest", system-ui, sans-serif;
-  font-size: max(11px, calc(12.5 * var(--u)));
-  font-weight: 500;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color .25s, background .25s, color .25s;
-}
-
-.s2-dl:hover {
-  border-color: var(--soft);
-  background: rgba(93, 56, 39, .45);
-  color: var(--light);
-}
-
-.dl-panel {
-  width: min(640px, 100%);
-  background: var(--dark);
-  border: 1px solid rgba(237, 227, 218, .16);
-  padding: 36px 32px;
+.detail-features {
+  list-style: none;
   display: grid;
-  gap: 24px;
-}
-
-.dl-head {
-  display: grid;
-  gap: 8px;
-}
-
-.dl-head h3 {
-  font-family: "Archivo Wide", sans-serif;
-  font-stretch: 95%;
-  font-weight: 400;
-  font-size: clamp(22px, 3vw, 30px);
-  line-height: 1.15;
-  text-transform: uppercase;
-  color: var(--light);
-}
-
-.dl-head p {
-  font-size: 13.5px;
-  line-height: 1.5;
+  gap: 6px;
+  border-top: 1px solid rgba(237, 227, 218, .12);
+  padding-top: 12px;
+  font-size: 13px;
   color: rgba(237, 227, 218, .76);
 }
 
-.dl-rows {
-  display: grid;
-  gap: 14px;
+.detail-features li::before {
+  content: "— ";
+  color: var(--soft);
 }
 
-.dl-row {
+.detail-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 18px 20px;
-  border: 1px solid rgba(237, 227, 218, .12);
-  background: rgba(18, 17, 16, .52);
-}
-
-.dl-info {
-  display: grid;
-  gap: 4px;
-}
-
-.dl-info strong {
-  font-family: "Archivo Wide", sans-serif;
-  font-stretch: 100%;
-  font-weight: 500;
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: .02em;
-  color: var(--light);
-}
-
-.dl-info span {
-  font-size: 12.5px;
-  color: rgba(237, 227, 218, .72);
-}
-
-.dl-actions {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  flex-shrink: 0;
+  margin-top: 4px;
 }
 
 .dl-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 16px;
-  border: 1px solid rgba(237, 227, 218, .24);
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid rgba(237, 227, 218, .26);
   background: transparent;
   color: var(--light);
-  font-size: 12px;
+  font-family: "Onest", system-ui, sans-serif;
+  font-size: 12.5px;
   font-weight: 500;
   letter-spacing: .04em;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color .25s, background .25s;
+  transition: border-color .25s, background .25s, color .25s;
 }
 
 .dl-btn:hover {
@@ -837,37 +814,27 @@ section.s2 {
   border-color: var(--light);
 }
 
-.dl-foot {
-  border-top: 1px solid rgba(237, 227, 218, .12);
-  padding-top: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 12.5px;
-  color: rgba(237, 227, 218, .66);
+.dl-btn[hidden] {
+  display: none;
 }
 
-.dl-foot a {
-  color: var(--soft);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.detail-status {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(237, 227, 218, .68);
+  min-height: 18px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .detail-card {
     grid-template-columns: 1fr;
   }
   .detail-art {
-    min-height: 200px;
+    min-height: 210px;
+    max-height: 240px;
   }
-  .dl-panel {
-    padding: 26px 20px;
-  }
-  .dl-row {
-    flex-direction: column;
-    align-items: flex-start;
+  .detail-copy {
+    padding: 24px 20px;
   }
 }
 
@@ -1039,14 +1006,6 @@ section.s2 {
     width: 24px;
     height: 24px;
   }
-
-  .s2-dl {
-    left: 54px;
-    top: auto;
-    bottom: calc(20px + ((100vw - 52px) / 3) * 246 / 216 + 10px);
-    padding: 8px 14px;
-    font-size: 11px;
-  }
 }
 
 /* Tablets in portrait: width >= 600px AND portrait */
@@ -1155,13 +1114,6 @@ section.s2 {
   .s2-arrow {
     left: 32px;
     bottom: calc(28px + ((100vw - 92px) / 3) * 246 / 216 + 18px);
-  }
-
-  .s2-dl {
-    left: 72px;
-    bottom: calc(28px + ((100vw - 92px) / 3) * 246 / 216 + 14px);
-    padding: 9px 16px;
-    font-size: 12px;
   }
 }
 
@@ -1286,16 +1238,9 @@ section.s2 {
     aspect-ratio: 216 / 246;
   }
 
-  .s2-dl {
-    left: 18px;
-    top: auto;
-    bottom: 14px;
-    padding: 7px 12px;
-    font-size: 11px;
-  }
-
   .card-lbl {
     left: 10px;
+    right: 10px;
     bottom: 8px;
     font-size: 11px;
   }
@@ -1375,7 +1320,6 @@ section.s2 {
       <li><a href="#relics" data-go="1">Relics</a></li>
       <li><a href="#braziers" data-go="1">Braziers</a></li>
       <li><a href="#ashes" data-go="1">Ashes</a></li>
-      <li><a href="#download" id="navDownload">Download</a></li>
     </ul>
     <button type="button" class="menu" id="menuBtn" aria-label="Menu">
       <span></span>
@@ -1426,19 +1370,30 @@ section.s2 {
       <line x1="3" y1="23" x2="23" y2="3" stroke="currentColor" stroke-width="1.5"/>
       <polyline points="8,3 23,3 23,18" fill="none" stroke="currentColor" stroke-width="1.5"/>
     </svg>
-    <button type="button" class="s2-dl s2-item" id="s2Download">Download App</button>
     <div class="cards">
-      <a class="card card-1 s2-item" id="card1" href="#hall-stone" data-card="0">
-        <span class="card-img"></span>
-        <span class="card-lbl">Exploring</span>
+      <a class="card card-1 s2-item" id="card1" href="#app-paperflow" data-card="0" aria-label="Paper Flow app details and APK download">
+        <span class="card-img">
+          <img src="https://raw.githubusercontent.com/ArnavSri21/paper-flow/main/pwa-512x512.png" alt="Paper Flow app icon" referrerpolicy="no-referrer">
+        </span>
+        <span class="card-lbl">Paper Flow</span>
       </a>
-      <a class="card card-2 s2-item" id="card2" href="#hall-workshop" data-card="1">
-        <span class="card-img"></span>
-        <span class="card-lbl">Exploring</span>
+      <a class="card card-2 s2-item" id="card2" href="#app-oddevencricket" data-card="1" aria-label="Odd-Even Cricket app details and APK download">
+        <span class="card-img">
+          <img src="https://raw.githubusercontent.com/ArnavSri21/OddEvenCricket/main/app/src/main/res/drawable/img_app_icon_cricket.jpg" alt="Odd-Even Cricket app icon" referrerpolicy="no-referrer">
+        </span>
+        <span class="card-lbl">Odd-Even Cricket</span>
       </a>
-      <a class="card card-3 s2-item" id="card3" href="#hall-anvil" data-card="2">
-        <span class="card-img"></span>
-        <span class="card-lbl">Exploring</span>
+      <a class="card card-3 s2-item" id="card3" href="#app-obsidiansudoku" data-card="2" aria-label="Obsidian Sudoku app details and APK download">
+        <span class="card-img">
+          <svg viewBox="0 0 108 108" aria-label="Obsidian Sudoku app icon" role="img">
+            <rect width="108" height="108" fill="#0B0B0E"/>
+            <path fill="#8B5CF6" d="M54,22 L86,54 L54,86 L22,54 Z"/>
+            <path fill="#06B6D4" d="M54,30 L78,54 L54,78 L30,54 Z"/>
+            <path fill="#14141A" d="M54,36 L72,54 L54,72 L36,54 Z"/>
+            <path stroke="#FFFFFF" stroke-width="1.5" d="M44,40 L44,68 M54,40 L54,68 M64,40 L64,68 M40,44 L68,44 M40,54 L68,54 M40,64 L68,64"/>
+          </svg>
+        </span>
+        <span class="card-lbl">Obsidian Sudoku</span>
       </a>
     </div>
   </section>
@@ -1458,58 +1413,31 @@ section.s2 {
   <div class="drawer-inner">
     <ul class="drawer-list">
       <li><button type="button" data-drawer-go="0">01 — Forges</button></li>
-      <li><button type="button" data-drawer-go="1">02 — Deep Halls</button></li>
+      <li><button type="button" data-drawer-go="1">02 — Apps &amp; Halls</button></li>
       <li><button type="button" id="drawerFilm">03 — Foundry Film</button></li>
-      <li><button type="button" id="drawerDownload">04 — Download App</button></li>
     </ul>
-    <p class="drawer-meta">Embers Foundry — Scroll, swipe, or press Arrow Down / Arrow Up to move between the courtyard gate and the inner halls.</p>
+    <p class="drawer-meta">Embers Foundry — Scroll, swipe, or press Arrow Down / Arrow Up to switch views and inspect Android APK apps.</p>
   </div>
 </div>
 
-<!-- Hall Detail Overlay -->
+<!-- App Detail & APK Install Overlay -->
 <div class="overlay" id="detailOverlay" aria-hidden="true">
   <button type="button" class="overlay-close" id="detailClose" aria-label="Close details">&times;</button>
-  <div class="detail-card">
+  <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="detail-art" id="detailArt"></div>
     <div class="detail-copy">
-      <h3 id="detailTitle">The Stone Forge Hall</h3>
+      <span class="detail-meta" id="detailMeta">Android APK</span>
+      <h3 id="detailTitle">Paper Flow</h3>
       <p id="detailDesc"></p>
-    </div>
-  </div>
-</div>
-
-<!-- Download App Overlay -->
-<div class="overlay" id="downloadOverlay" aria-hidden="true">
-  <button type="button" class="overlay-close" id="downloadClose" aria-label="Close download dialog">&times;</button>
-  <div class="dl-panel" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
-    <div class="dl-head">
-      <h3 id="dlTitle">Download App</h3>
-      <p>Install Paper Flow on Android or download a standalone copy of this web app directly from this site.</p>
-    </div>
-    <div class="dl-rows">
-      <div class="dl-row">
-        <div class="dl-info">
-          <strong>Paper Flow — Android</strong>
-          <span>APK v1.0.5 · Anonymous &amp; Open Board</span>
-        </div>
-        <div class="dl-actions">
-          <a class="dl-btn primary" href="https://paperflow.hs.vc/Paper-Flow.apk?v=1.0.5" download>Download APK</a>
-          <a class="dl-btn" href="https://paperflow.hs.vc/" target="_blank" rel="noopener">Open Web</a>
-        </div>
+      <ul class="detail-features" id="detailFeatures"></ul>
+      <div class="detail-actions">
+        <a class="dl-btn primary" id="detailApkBtn" href="#" download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Download APK</span>
+        </a>
+        <a class="dl-btn" id="detailWebBtn" href="#" target="_blank" rel="noopener" hidden>Open Web App</a>
       </div>
-      <div class="dl-row">
-        <div class="dl-info">
-          <strong>Embers Foundry — Standalone</strong>
-          <span>Single-file HTML · Ready to run anywhere</span>
-        </div>
-        <div class="dl-actions">
-          <a class="dl-btn" href="/download/app" download="embers-foundry-app.html">Download HTML</a>
-        </div>
-      </div>
-    </div>
-    <div class="dl-foot">
-      <span>Paper Flow by Arnav Srivastava</span>
-      <a href="/about">View Paper Flow About Page</a>
+      <div class="detail-status" id="detailStatus" aria-live="polite"></div>
     </div>
   </div>
 </div>
@@ -1544,7 +1472,6 @@ section.s2 {
   const s2Title = document.getElementById("s2Title");
   const s2Body = document.getElementById("s2Body");
   const s2Arrow = document.getElementById("s2Arrow");
-  const s2Download = document.getElementById("s2Download");
   const card1 = document.getElementById("card1");
   const card2 = document.getElementById("card2");
   const card3 = document.getElementById("card3");
@@ -1552,7 +1479,6 @@ section.s2 {
     { el: s2Title, inLag: 0, outLag: 100 },
     { el: s2Body, inLag: 100, outLag: 0 },
     { el: s2Arrow, inLag: 100, outLag: 0 },
-    { el: s2Download, inLag: 100, outLag: 0 },
     { el: card1, inLag: 0, outLag: 300 },
     { el: card2, inLag: 150, outLag: 150 },
     { el: card3, inLag: 300, outLag: 0 }
@@ -2473,40 +2399,77 @@ section.s2 {
   const menuOverlay = document.getElementById("menuOverlay");
   const menuClose = document.getElementById("menuClose");
   const drawerFilm = document.getElementById("drawerFilm");
-  const drawerDownload = document.getElementById("drawerDownload");
-  const navDownload = document.getElementById("navDownload");
   const detailOverlay = document.getElementById("detailOverlay");
   const detailClose = document.getElementById("detailClose");
   const detailArt = document.getElementById("detailArt");
+  const detailMeta = document.getElementById("detailMeta");
   const detailTitle = document.getElementById("detailTitle");
   const detailDesc = document.getElementById("detailDesc");
-  const downloadOverlay = document.getElementById("downloadOverlay");
-  const downloadClose = document.getElementById("downloadClose");
+  const detailFeatures = document.getElementById("detailFeatures");
+  const detailApkBtn = document.getElementById("detailApkBtn");
+  const detailWebBtn = document.getElementById("detailWebBtn");
+  const detailStatus = document.getElementById("detailStatus");
 
-  const CARD_DETAILS = [
+  const SUDOKU_ICON_SVG = `<svg viewBox="0 0 108 108" aria-label="Obsidian Sudoku app icon" role="img"><rect width="108" height="108" fill="#0B0B0E"/><path fill="#8B5CF6" d="M54,22 L86,54 L54,86 L22,54 Z"/><path fill="#06B6D4" d="M54,30 L78,54 L54,78 L30,54 Z"/><path fill="#14141A" d="M54,36 L72,54 L54,72 L36,54 Z"/><path stroke="#FFFFFF" stroke-width="1.5" d="M44,40 L44,68 M54,40 L54,68 M64,40 L64,68 M40,44 L68,44 M40,54 L68,54 M40,64 L68,64"/></svg>`;
+
+  const APP_CATALOG = [
     {
-      title: "The Stone Forge Hall",
-      pos: "0% 0%",
-      desc: "Towering basalt columns frame a single shaft of daylight cutting through furnace haze. Here raw ore is tempered and heavy structural bronze takes its first form."
+      title: "Paper Flow",
+      meta: "Android APK · v1.0.5 · 0.7 MB",
+      desc: "Share anonymous confessions, stories, opinions, and questions in real time, and chat privately with end-to-end encrypted Paper Messages. No email, no phone number, and zero verification.",
+      features: [
+        "Real-time anonymous community feed",
+        "Private one-to-one Paper Messages",
+        "AI-summarised tech & AI news briefs"
+      ],
+      iconType: "img",
+      iconSrc: "https://raw.githubusercontent.com/ArnavSri21/paper-flow/main/pwa-512x512.png",
+      contain: true,
+      apkUrl: "https://paperflow.hs.vc/Paper-Flow.apk?v=1.0.5",
+      apkFile: "Paper-Flow.apk",
+      webUrl: "https://paperflow.hs.vc/"
     },
     {
-      title: "The Lantern Workshop",
-      pos: "100% 0%",
-      desc: "Long oak workbenches lit by warm oil lanterns where master smiths draft molds, calibrate patina mixtures, and finish each relic by hand."
+      title: "Odd-Even Cricket",
+      meta: "Android APK · Release Build · 19.7 MB",
+      desc: "Classic odd-even hand cricket game with toss, multiple match formats, adaptive AI opponents, animated pitch duel, and live broadcast scorecards.",
+      features: [
+        "Toss and multiple match formats",
+        "Adaptive AI bowling & batting opponents",
+        "Animated pitch duel & live broadcast scorecards"
+      ],
+      iconType: "img",
+      iconSrc: "https://raw.githubusercontent.com/ArnavSri21/OddEvenCricket/main/app/src/main/res/drawable/img_app_icon_cricket.jpg",
+      contain: false,
+      apkUrl: "./app-release.apk",
+      apkFile: "Odd-Even-Cricket.apk",
+      webUrl: ""
     },
     {
-      title: "The Living Anvil",
-      pos: "0% 100%",
-      desc: "Glowing copper-iron bars meet deliberate hammer blows—sparks marking every fold of metal shaped for generations of endurance."
+      title: "Obsidian Sudoku",
+      meta: "Android APK · Release Build · 24.2 MB",
+      desc: "Minimalist dark mode Sudoku with persistent game session timer, daily streaks, innovative stickers, and competitive leaderboards.",
+      features: [
+        "Minimalist obsidian dark-mode board",
+        "Persistent session timer & daily streaks",
+        "Custom stickers & competitive leaderboards"
+      ],
+      iconType: "svg",
+      iconSvg: SUDOKU_ICON_SVG,
+      contain: false,
+      apkUrl: "https://paperflow.hs.vc/Obsidian-Sudoku.apk",
+      apkFile: "Obsidian-Sudoku.apk",
+      webUrl: ""
     }
   ];
+
+  let activeApp = null;
 
   function isAnyOverlayOpen() {
     return (
       filmOverlay.classList.contains("open") ||
       menuOverlay.classList.contains("open") ||
-      detailOverlay.classList.contains("open") ||
-      downloadOverlay.classList.contains("open")
+      detailOverlay.classList.contains("open")
     );
   }
 
@@ -2518,8 +2481,6 @@ section.s2 {
     menuOverlay.setAttribute("aria-hidden", "true");
     detailOverlay.classList.remove("open");
     detailOverlay.setAttribute("aria-hidden", "true");
-    downloadOverlay.classList.remove("open");
-    downloadOverlay.setAttribute("aria-hidden", "true");
   }
 
   function openFilm() {
@@ -2531,11 +2492,44 @@ section.s2 {
     filmVideo.play().catch(() => {});
   }
 
-  function openDownload() {
+  function openAppDetail(index) {
+    const app = APP_CATALOG[index];
+    if (!app) return;
+    activeApp = app;
     closeAllOverlays();
-    downloadOverlay.classList.add("open");
-    downloadOverlay.setAttribute("aria-hidden", "false");
+
+    detailArt.classList.toggle("contain", Boolean(app.contain));
+    if (app.iconType === "svg") {
+      detailArt.innerHTML = app.iconSvg;
+    } else {
+      detailArt.innerHTML = `<img src="${app.iconSrc}" alt="${app.title} app icon" referrerpolicy="no-referrer">`;
+    }
+
+    detailMeta.textContent = app.meta;
+    detailTitle.textContent = app.title;
+    detailDesc.textContent = app.desc;
+    detailFeatures.innerHTML = app.features.map((f) => `<li>${f}</li>`).join("");
+
+    detailApkBtn.href = app.apkUrl;
+    detailApkBtn.setAttribute("download", app.apkFile);
+    detailApkBtn.setAttribute("rel", "noopener");
+    detailStatus.textContent = "";
+
+    if (app.webUrl) {
+      detailWebBtn.href = app.webUrl;
+      detailWebBtn.hidden = false;
+    } else {
+      detailWebBtn.hidden = true;
+    }
+
+    detailOverlay.classList.add("open");
+    detailOverlay.setAttribute("aria-hidden", "false");
   }
+
+  detailApkBtn.addEventListener("click", () => {
+    if (!activeApp) return;
+    detailStatus.textContent = `Starting download for ${activeApp.apkFile} — tap the downloaded APK to install on Android.`;
+  });
 
   logo.addEventListener("click", (e) => {
     e.preventDefault();
@@ -2545,10 +2539,6 @@ section.s2 {
   navLinks.forEach((a) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
-      if (a === navDownload) {
-        openDownload();
-        return;
-      }
       const target = Number(a.dataset.go || 0);
       transitionTo(target);
     });
@@ -2566,8 +2556,6 @@ section.s2 {
   });
 
   drawerFilm.addEventListener("click", openFilm);
-  drawerDownload.addEventListener("click", openDownload);
-  s2Download.addEventListener("click", openDownload);
 
   document.querySelectorAll("[data-drawer-go]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -2588,21 +2576,14 @@ section.s2 {
   [card1, card2, card3].forEach((card) => {
     card.addEventListener("click", (e) => {
       e.preventDefault();
-      const info = CARD_DETAILS[Number(card.dataset.card || 0)];
-      if (!info) return;
-      detailArt.style.backgroundPosition = info.pos;
-      detailTitle.textContent = info.title;
-      detailDesc.textContent = info.desc;
-      detailOverlay.classList.add("open");
-      detailOverlay.setAttribute("aria-hidden", "false");
+      openAppDetail(Number(card.dataset.card || 0));
     });
   });
 
   filmClose.addEventListener("click", closeAllOverlays);
   menuClose.addEventListener("click", closeAllOverlays);
   detailClose.addEventListener("click", closeAllOverlays);
-  downloadClose.addEventListener("click", closeAllOverlays);
-  [filmOverlay, menuOverlay, detailOverlay, downloadOverlay].forEach((ov) => {
+  [filmOverlay, menuOverlay, detailOverlay].forEach((ov) => {
     ov.addEventListener("click", (e) => {
       if (e.target === ov) closeAllOverlays();
     });
